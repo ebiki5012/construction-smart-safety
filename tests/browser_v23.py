@@ -38,7 +38,7 @@ with sync_playwright() as pw:
    p.evaluate("v12ShowMode('document');reviewUi.selectWeekly(11)");p.wait_for_selector('.v23-current-approval');p.wait_for_timeout(400);assert '정안전' in p.locator('.v23-current-approval').inner_text(),p.locator('.v23-current-approval').inner_text();assert p.locator('.v16-step.current').count()==1;assert p.locator('.v16-step.done').count()==1;assert p.locator('.v16-decision-actions .v16-action-approve').count()==(1 if role=='SAFETY_MANAGER' else 0)
    if role=='SAFETY_MANAGER':
     p.locator('.v16-document-trail').scroll_into_view_if_needed();p.screenshot(path=str(output/f'v23_{"mobile" if width<901 else "desktop"}_approval.png'));
-    if width<901:p.locator('.v20-doc-list summary').click()
+    if width<901 and not p.locator('.v20-doc-list').evaluate('(e)=>e.open'):p.locator('.v20-doc-list summary').click()
     p.locator('#reviewStatusFilter').select_option('MINE');assert p.locator('#v7WeeklyList [data-review-id]').count()==1;assert p.locator('#v7WeeklyList [data-review-id="11"]').count()==1;p.locator('#reviewStatusFilter').select_option('ALL');
    p.evaluate('reviewUi.selectWeekly(12)');p.wait_for_function("document.querySelector('.v23-current-approval')?.innerText.includes('최종 승인 완료')");assert p.locator('.v16-step').count()==2;assert p.locator('.v16-action-approve').count()==0
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),p.evaluate('({sw:document.documentElement.scrollWidth,w:innerWidth})');assert not errors,errors

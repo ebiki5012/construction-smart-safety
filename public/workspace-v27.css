@@ -1,0 +1,99 @@
+/* V27 workspace hierarchy. No page-level horizontal scrolling, no nested task menus. */
+:root{--v27-ink:#172b43;--v27-muted:#53677e;--v27-blue:#2459a9;--v27-line:#dce5ef}
+.app>.side .nav{gap:3px!important}
+.app>.side .nav button[data-p]{display:flex;align-items:center;gap:10px;min-width:0;width:100%;padding:10px 12px!important;min-height:44px!important;font-size:14px!important;white-space:normal;text-align:left}
+.app>.side .nav button[data-p].hidden{display:none!important}
+.app>.side .nav svg,.v27-create svg{width:19px;height:19px;flex:none}
+.app>.side .nav button[data-p]>span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}
+.v27-nav-group,.v27-custom-label{font-size:11px;font-weight:750;color:#9cacc2;letter-spacing:.02em;padding:13px 12px 3px}
+.v27-nav-group[hidden],.v27-custom-label[hidden],.v27-create[hidden],.v27-bottom-create[hidden]{display:none!important}
+.app>.side .v27-create{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--v27-blue)!important;color:#fff!important;font-size:14px!important;font-weight:750!important;margin:2px 0 16px!important;padding:11px!important;min-height:46px}
+.app>.side .build-label{margin-bottom:12px!important}
+.app>.side #dynamicNav:empty{display:none}
+.app>.side #dynamicNav button{width:100%;text-align:left;min-height:44px!important;font-size:13px!important;white-space:normal}
+.app>main.main>.top{min-height:auto!important;padding-bottom:14px!important;margin-bottom:18px!important}
+.app>main.main>.top .title{font-size:25px!important}
+.app>main.main>.top .muted{display:none}
+#weekly .v12-page-heading{display:none!important}
+#weekly .v27-work-nav{margin:0 0 14px}
+#weekly .v27-work-nav .v12-task-tabs.v13-workflow,.app #tbm .v12-sub-tabs,.app #action .v12-sub-tabs{display:flex!important;flex-wrap:wrap;gap:6px!important;background:#fff;border:1px solid var(--v27-line);border-radius:12px;padding:6px!important;margin:0!important;overflow:visible!important}
+.app #tbm .v12-sub-tabs,.app #action .v12-sub-tabs{margin-bottom:14px!important}
+#weekly .v27-work-nav .v12-task-tabs button,.app #tbm .v12-sub-tabs button,.app #action .v12-sub-tabs button{flex:1;min-width:0;min-height:46px!important;font-size:14px!important;padding:9px 8px!important;border:0!important;white-space:normal!important;line-height:1.35;text-align:center;border-radius:8px!important;background:#fff!important;color:var(--v27-muted)!important;box-shadow:none!important}
+#weekly .v27-work-nav .v12-task-tabs button.active,.app #tbm .v12-sub-tabs button.active,.app #action .v12-sub-tabs button.active{background:#2459a9!important;color:#fff!important;font-weight:800!important;box-shadow:none!important}
+
+#weekly .v27-work-nav .v13-step{display:none}
+#weekly .v12-week-toolbar{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px!important;padding:12px 16px!important;margin-bottom:14px!important;min-height:0!important}
+#weekly[data-v27-mode=write] .v12-week-toolbar,#weekly[data-v27-mode=template] .v12-week-toolbar{display:none!important}
+#weekly .v12-week-toolbar>label{margin:0!important;display:flex!important;align-items:center;gap:7px;width:auto!important;white-space:nowrap;font-size:12px!important}
+#weekly .v12-week-toolbar input{margin:0!important;min-height:40px!important;width:150px!important;max-width:100%!important}
+.v27-week-display{display:flex;flex-direction:column;gap:2px;color:var(--v27-ink);font-size:16px;font-weight:780}
+.v27-week-display small{font-weight:500;color:var(--v27-muted);font-size:11px}
+.v27-week-tools{display:flex;gap:5px}
+.v27-week-tools button{background:#f1f5fa!important;border:1px solid #dce5ef;color:#294f7c!important;min-height:40px;padding:7px 10px!important;white-space:nowrap}
+#weekly .v27-duplicate-week{display:none!important}
+#weekly:not([data-v27-mode=document]) .v12-main-layout{grid-template-columns:minmax(0,1fr)!important}
+#weekly:not([data-v27-mode=document]) .v12-document-sidebar,#weekly:not([data-v27-mode=document]) #v12Focus,#weekly:not([data-v27-mode=compose]):not([data-v27-mode=document]) #v16CompanyQueue{display:none!important}
+#weekly .v12-content-column{min-width:0;gap:12px}
+#weekly .v12-work-area{padding:18px!important}
+#weekly .v12-panel-heading{margin:0 0 12px!important}
+#weekly #v12PanelLookup #v7_risk_lookup>.card>h3,#weekly #v12PanelLookup #v7_risk_lookup>.card>.v8-hint,#weekly #v7_risk_write>.card>h3{display:none!important}
+#weekly #v7_risk_lookup>.card,#weekly #v7_risk_write>.card{padding:0!important;border:0!important;box-shadow:none!important;margin:0!important}
+#weekly #v12PanelWrite{max-width:920px}
+#weekly #v12PanelWrite .form{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#weekly #v12PanelWrite .form>div:has(#rh),#weekly #v12PanelWrite .form>div:has(#rw){grid-column:1/-1}
+#weekly #v12PanelWrite .form>div:has(#riskPeriodStart),#weekly #v12PanelWrite .form>div:has(#riskPeriodEnd){min-width:0}
+#weekly #v7_risk_write button[onclick="saveRisk()"],#tbm button[onclick="saveTbm()"]{min-height:46px;background:var(--v27-blue)!important;color:white!important}
+#weekly #v12PanelCompose #v16CompanyQueue{margin:0 0 15px!important}
+#weekly #v12PanelCompose #reviewCompose{margin-top:0!important}
+#weekly #v12PanelCompose .v9-number{display:none!important}
+#weekly #v12PanelCompose .v9-pane-title{gap:0!important}
+#weekly #v12PanelCompose .v25-inbox{margin-bottom:12px}
+#weekly #v12PanelCompose .v20-settings-link:not(.hidden),#weekly #v12PanelDocument .v20-settings-link:not(.hidden){display:block!important;text-align:left;background:#eef4fa!important;color:#2459a9!important;border:1px solid #dce5ef!important;min-height:40px;margin:0 0 12px}
+#weekly .v20-settings-link.hidden{display:none!important}
+#companies .v20-route-settings:not(.hidden){display:block!important;margin:0 0 14px;padding:3px 14px;background:#fff;border:1px solid var(--v27-line);border-radius:12px}
+#companies .v20-route-settings>summary{line-height:44px;font-weight:750;color:#244b79;cursor:pointer}
+#companies .v20-route-settings #v16ApproverSetup{margin:0 0 12px}
+#v27CreateDialog{box-sizing:border-box;border:1px solid #dce5ef;border-radius:16px;width:min(460px,calc(100% - 28px));padding:20px;color:var(--v27-ink);box-shadow:0 18px 80px #13264236;max-height:calc(100% - 28px);overflow:auto}
+#v27CreateDialog::backdrop{background:#10213c88}
+.v27-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.v27-dialog-head h2{font-size:21px;margin:0}.v27-dialog-head p{font-size:13px;margin:5px 0 0;color:var(--v27-muted)}
+.v27-dialog-head button{background:#f1f5f9!important;color:var(--v27-ink)!important;min-width:44px;padding:5px!important;font-size:23px}
+#v27CreateOptions{display:grid;gap:8px}
+#v27CreateOptions button{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;width:100%;padding:14px!important;background:#f8fafc!important;color:var(--v27-ink)!important;border:1px solid #dce5ef;border-radius:10px;white-space:normal}
+#v27CreateOptions svg{width:27px;height:27px;color:#2459a9;flex:none}
+#v27CreateOptions span{flex:1;min-width:0}#v27CreateOptions strong,#v27CreateOptions small{display:block}#v27CreateOptions strong{font-size:15px}#v27CreateOptions small{font-size:12px;color:var(--v27-muted);margin-top:3px}
+#v27CreateOptions b{font-size:24px;line-height:1;color:#70839c}
+#v24Dashboard .v24-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v24Dashboard .v24-task b{background:#e8f0fa;border-radius:7px;padding:6px;min-width:32px;text-align:center}
+@media(max-width:900px){
+ .app>.side .v27-create{display:none!important}
+ .app>.side.v8-nav-open .v27-create:not([hidden]){display:flex!important;margin:12px 0 4px!important}
+ .app>.side .nav button[data-p]{min-height:44px!important}
+ .app>main.main>.top{flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:0 0 12px!important;padding-bottom:10px!important}
+ .app>main.main>.top .title{font-size:20px!important}
+ .app>main.main>.top select{width:100%!important;max-width:100%!important;min-height:44px!important;font-size:15px!important}
+ .app .v19-bottom{display:flex!important;gap:0!important;padding-left:2px!important;padding-right:2px!important}
+ .app .v19-bottom button{flex:1 1 0!important;min-width:0!important;max-width:none!important;font-size:11px!important;padding:4px 0!important}
+ .app .v19-bottom .v27-bottom-create:not([hidden]){color:#2459a9!important}
+ .app .v19-bottom .v27-bottom-create svg{background:#e3eefc;color:#2459a9;border-radius:8px;padding:3px;box-sizing:content-box;width:18px;height:18px}
+ #weekly .v27-work-nav{margin-bottom:10px}
+ #weekly .v27-work-nav .v12-task-tabs.v13-workflow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;padding:4px!important}
+ #weekly .v27-work-nav .v12-task-tabs button{min-height:46px!important;font-size:12px!important;padding:6px 2px!important;white-space:normal!important}
+ #weekly .v12-week-toolbar{padding:10px!important;gap:8px!important}
+ #weekly .v27-week-display{flex:1 1 100%;font-size:16px}
+ #weekly .v27-week-display small{display:none}
+ #weekly .v12-week-toolbar>label{width:100%!important;justify-content:space-between}
+ #weekly .v27-week-tools{width:100%}
+ #weekly .v27-week-tools button{flex:1;min-height:44px!important;font-size:12px!important}
+ #weekly .v12-main-layout,#weekly .v12-content-column{display:block!important}
+ #weekly .v12-work-area{padding:0!important}
+ #weekly .v12-task-panel:not(.hidden){padding:12px!important}
+ #weekly #v12PanelWrite .form{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #weekly #v12PanelCompose .v20-settings-link:not(.hidden),#weekly #v12PanelDocument .v20-settings-link:not(.hidden){min-height:44px}
+ .app #tbm .v12-sub-tabs button,.app #action .v12-sub-tabs button{font-size:13px!important;padding:6px 3px!important}
+ #v27CreateDialog{padding:16px}
+ #v24Dashboard .v24-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v24Dashboard .v24-quick{min-height:66px;padding:10px!important;flex-wrap:nowrap!important}
+ #v24Dashboard .v24-quick>span:nth-child(2){flex:1!important}
+ #v24Dashboard .v24-quick small{display:none}
+}

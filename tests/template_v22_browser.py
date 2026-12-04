@@ -38,7 +38,7 @@ with sync_playwright() as pw:
  html=html.replace('<head>','<head><script>'+mockjs+'</script>',1)
  page.set_content(html,wait_until='load');page.wait_for_selector('#app:not(.hidden)');page.wait_for_timeout(300)
  print('initial',page.locator('#pt').inner_text(),page.locator('#who').inner_text())
- page.locator('.v19-bottom [data-v19-page=weekly]').click();page.wait_for_timeout(600)
+ page.locator('.v19-bottom [data-v19-page=weekly]').click();page.wait_for_timeout(300);page.locator('[data-v12-mode=write]').click();page.wait_for_timeout(600)
  def visible(sel):return page.locator(sel).is_visible()
  def checkmode(m):
   assert page.locator('#weekly').get_attribute('data-v20-mode')==m,(m,page.locator('#weekly').get_attribute('data-v20-mode'))
