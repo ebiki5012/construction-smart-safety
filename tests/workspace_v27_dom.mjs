@@ -21,7 +21,8 @@ for(const [role,width] of [['USER',390],['CONTRACTOR_MANAGER',390],['MANAGER',12
  const w=dom.window,d=w.document,el=id=>d.getElementById(id),q=s=>d.querySelector(s),click=s=>{assert(q(s),s);q(s).click()},isActive=id=>!el(id).classList.contains('hidden');
  try{
  await pause(500);
- assert(isActive('dashboard'));assert(!el('app').classList.contains('hidden'));assert.equal(el('releaseVersion').textContent,'V27 · 업무 화면 개편',errors.join(' ; '));
+ assert(isActive('dashboard'));assert(!el('app').classList.contains('hidden'));assert.equal(el('releaseVersion').textContent,'V32 · 통합 안전업무',errors.join(' ; '));
+ assert(q('.v28-brand-wrap #brandTitle img[src="/brand/sm-logo.png"]'));assert(q('#login .sm-login-logo'));assert(q('.v28-account #who'));assert(q('.v28-site-select #site'));assert(q('#v24Dashboard .v28-metric'));assert(q('.sm30-section'));assert.equal(d.querySelectorAll('#v7_risk_write .sm30-section').length,4);assert.equal(d.querySelectorAll('#v7_tbm_write .sm30-section').length,3);assert(q('#v8ActionForm .sm30-entry-grid'));assert(q('#history .sm30-filter-card'));
  assert.equal(d.querySelectorAll('.nav button[data-p="weekly"]').length,1);assert.equal(el('dynamicNav').children.length,1,'custom form lost');
  assert.deepEqual([...d.querySelectorAll('.v27-nav-group')].map(e=>e.textContent),['현장 업무','자료·기록','운영 관리']);
  click(width<901?'.v19-bottom [data-v19-page=weekly]':'#v12RiskNav');await pause(450);
@@ -43,6 +44,6 @@ for(const [role,width] of [['USER',390],['CONTRACTOR_MANAGER',390],['MANAGER',12
  click('[data-v12-mode=document]');await pause(300);assert(isActive('v12PanelDocument'));if(width<901)assert(q('.v20-doc-list').open);
  w.reviewUi.selectWeekly(12);await pause(300);assert(q('.v16-document-trail'));assert(isActive('v7WeeklyDetailsCard'));
  markedWidth=width<901?1280:390;for(const fn of mediaListeners)fn({matches:markedWidth<=900});await pause(250);assert.equal(q('.v12-task-tabs').parentElement.className,'v27-work-nav');assert.equal(d.querySelectorAll('#v16CompanyQueue').length,1);
- assert.deepEqual(errors,[]);console.log('PASS V27 DOM',role,width);
+ assert.deepEqual(errors,[]);console.log('PASS V28 DOM',role,width);
  }finally{w.close();}
 }

@@ -1,0 +1,32 @@
+const {PGlite}=require(process.env.PGLITE_PATH||'@electric-sql/pglite');
+const {schema,register}=require('../v33-operations');
+(async()=>{const db=new PGlite();await db.exec(`
+CREATE TABLE users(id INT PRIMARY KEY,name TEXT);
+CREATE TABLE sites(id INT PRIMARY KEY,name TEXT);
+CREATE TABLE contractors(id INT PRIMARY KEY,site_id INT,name TEXT,active BOOLEAN);
+CREATE TABLE risks(id INT PRIMARY KEY,site_id INT,contractor_id INT,risk_date DATE,deleted_at TIMESTAMPTZ,category TEXT,level TEXT,work TEXT,hazard TEXT,measure TEXT,score INT);
+CREATE TABLE tbms(id INT PRIMARY KEY,site_id INT,contractor_id INT,tbm_date DATE,deleted_at TIMESTAMPTZ,work_name TEXT);
+CREATE TABLE actions(id INT PRIMARY KEY,site_id INT,contractor_id INT,status TEXT,deleted_at TIMESTAMPTZ,verified_at TIMESTAMPTZ,due_date DATE,issue_text TEXT,item TEXT,manager TEXT);
+CREATE TABLE weekly_risk_reviews(id INT PRIMARY KEY,site_id INT,status TEXT,archived_at TIMESTAMPTZ,week_start DATE,snapshot JSONB);
+CREATE TABLE weekly_contractor_submissions(site_id INT,contractor_id INT,status TEXT,week_start DATE);
+CREATE TABLE record_approvals(record_type TEXT,record_id INT,site_id INT,status TEXT);
+INSERT INTO users VALUES(1,'HQ'),(2,'작성자');INSERT INTO sites VALUES(1,'현장A'),(2,'현장B');
+INSERT INTO contractors VALUES(5,1,'업체A',true),(6,1,'업체B',true),(7,2,'업체C',true);
+INSERT INTO risks VALUES(1,1,5,'2026-12-07',NULL,'frame','높음','작업','추락','난간',6),(2,1,5,'2026-12-07',NULL,'frame','낮음','작업','추락','난간',1),(3,1,6,'2026-12-07',NULL,'earth','높음','작업','충돌','조치',9),(4,2,7,'2026-12-07',NULL,'earth','높음','작업','충돌','조치',9);
+INSERT INTO tbms VALUES(1,1,5,'2026-12-07',NULL,'TBM');INSERT INTO record_approvals VALUES('tbm',1,1,'SUBMITTED');
+INSERT INTO actions VALUES(1,1,5,'DONE',NULL,now(),'2026-12-07','a','b','c'),(2,1,5,'DONE',NULL,NULL,'2026-12-07','a','b','c'),(3,1,6,'OPEN',NULL,NULL,'2020-01-01','a','b','c');
+INSERT INTO weekly_risk_reviews VALUES(1,1,'PENDING',NULL,'2026-12-07','[{"contractor_id":5}]');INSERT INTO weekly_contractor_submissions VALUES(1,5,'SUBMITTED','2026-12-07');
+`);await db.exec(schema);await db.exec(schema);
+const routes={},app={use(){}};for(const m of ['get','post','put','delete'])app[m]=(p,a,f)=>routes[m+p]=f;
+let u={id:2,role:'USER',active:true},restricted=true;const q=async(s,p)=>(await db.query(s,p)).rows,one=async(s,p)=>(await q(s,p))[0];
+register({app,auth(){},q,one,pool:{connect:async()=>({query:db.query.bind(db),release(){}})},user:async()=>u,companyScope:async()=>({allowed:true,restricted,contractor_id:5}),siteRole:async()=>u.role});
+const assert=require('node:assert/strict');
+async function call(m,path,query={},body={},params={}){let status=200,result;await routes[m+'/api/v33'+path]({query,body,params},{status(n){status=n;return this},json(d){result=d}});assert(status<400,JSON.stringify(result));return result;}
+const opts={site_id:1,from:'2026-12-01',to:'2026-12-07'};
+let data=await call('get','/statistics',opts);assert.equal(data.high_risk.length,1);assert.equal(data.repeated[0].count,2);assert.equal(data.groups[0].confirmed,1);assert.equal(data.groups[0].awaiting,1);assert.equal(data.submissions.length,1);assert.equal((await call('get','/alerts',{site_id:1})).items.length,3);assert.equal((await call('get','/report',opts)).details.length,1);
+let draft=await call('put','/draft/:kind',{}, {site_id:1,version:0,fields:{riskContractor:'5',rw:'철근'}},{kind:'risk'});assert.equal(draft.version,1);draft=await call('put','/draft/:kind',{},{site_id:1,version:1,fields:{riskContractor:'5',rw:'철근2'}},{kind:'risk'});assert.equal(draft.version,2);
+const permit=await call('post','/permits',{}, {site_id:1,company_id:'5',kind:'화기 작업',work:'용접',area:'1층',work_date:'2099-12-07',from_time:'08:00',to_time:'12:00',controls:'확인',emergency:'연락'});assert.equal(permit.status,'SUBMITTED');
+u={id:1,role:'ADMIN',active:true};restricted=false;data=await call('get','/statistics',{...opts,site_id:'all'});assert.equal(data.high_risk.length,3);assert.equal(data.groups.length,2);
+const approved=await call('post','/permits/:id/transition',{},{state:'APPROVED',note:'확인'},{id:permit.id});assert.equal(approved.status,'APPROVED');assert.equal((await call('get','/permits/:id/events',{}, {},{id:permit.id})).length,2);
+console.log('PASS V33 embedded PostgreSQL: migration idempotency, actual SQL statistics, restricted scope, draft, permit, audit');await db.close();
+})().catch(e=>{console.error(e);process.exit(1)});

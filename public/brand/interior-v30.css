@@ -1,0 +1,154 @@
+/* SM DESIGN CONSTRUCTION • Interior workspace | visual layer only */
+:root{
+ --sm30-ink:#262626;--sm30-muted:#626262;--sm30-line:#e2e2e0;--sm30-paper:#fff;--sm30-subtle:#f6f6f4;
+ --sm30-selected:#fff6cf;--sm30-yellow:#F4C81D;--sm30-border:#d6d6d2;
+ --v12-ink:var(--sm30-ink);--v12-muted:var(--sm30-muted);--v12-line:var(--sm30-line);--v12-blue:#5A5A5A;--v12-soft:var(--sm30-subtle);
+ --v27-blue:#5A5A5A;--v27-ink:var(--sm30-ink);--v27-muted:var(--sm30-muted);--v27-line:var(--sm30-line);
+}
+#app main .page{color:var(--sm30-ink)}
+#app main .page h2,#app main .page h3,#app main .page h4{color:var(--sm30-ink);letter-spacing:-.035em}
+#app main .page .muted,#app main .page .sm30-intro{color:var(--sm30-muted);line-height:1.65}
+#app main .page .card{border-color:var(--sm30-line)!important;box-shadow:0 1px 3px #00000008!important;border-radius:12px!important}
+#app main .page .card>.head{border-bottom:1px solid var(--sm30-line);padding-bottom:12px}
+#app main .page .card>h3{font-size:19px;line-height:1.4;margin:0 0 12px}
+#app main .page .form label,#app main .page .v8-toolbar label,#app main .page .v21-filter label{color:#373737!important;font-size:13px;font-weight:700;line-height:1.5;margin-bottom:6px}
+#app main .page :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:#fff;border:1px solid var(--sm30-border)!important;border-radius:8px!important;min-width:0;max-width:100%;color:#282828}
+#app main .page :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select){min-height:43px}
+#app main .page textarea{min-height:96px;line-height:1.55}
+#app main .page :is(input,select,textarea):focus{border-color:#a88a13!important;outline:2px solid #f4c81d55!important;outline-offset:1px}
+#app main .page .table{background:#fff;border:1px solid var(--sm30-line)!important;border-radius:10px!important;max-width:100%;overflow-x:auto}
+#app main .page table th{background:#f2f2f0!important;color:#414141!important;font-size:12px;font-weight:750;letter-spacing:.01em;white-space:normal}
+#app main .page table td{border-color:#e9e9e6!important;color:#303030;line-height:1.55}
+#app main .page table tr:hover td{background:#fafaf7}
+#app main .page .v8-hint,#app main .page .v21-note,#app main .page .v22-hint{background:#f6f6f3!important;border:1px solid #e5e5df!important;border-left:3px solid #F4C81D!important;color:#555!important;line-height:1.6;border-radius:7px}
+#app main .page :is(.v8-empty,.v22-empty,.v15-empty-state,.review-empty,.v16-empty,.v14-empty-action){background:#f8f8f6;color:#656565;border:1px dashed #d6d6d2;border-radius:9px;padding:22px;text-align:center}
+#app main .page :is(.v8-list-head,.v8-section-head,.v15-section-heading,.v21-heading,.v12-list-title,.v16-card-heading){color:#333}
+#app main .page :is(.v15-eyebrow,.v16-eyebrow,.v12-kicker,.v9-kicker,.review-eyebrow,.v15-admin-kicker,.v8-detail-eyebrow){color:#777!important;font-size:10px;font-weight:800;letter-spacing:.09em}
+/* Main workspace tabs: editorial navigation and meaningful subtitles. */
+#app #weekly .v27-work-nav .v12-task-tabs.v13-workflow,#app #tbm .v12-sub-tabs,#app #action .v12-sub-tabs,#app #companies .v21-tabs,#app #board .v21-tabs,#app #admin .tabs{border-radius:10px!important;background:white!important;border:1px solid var(--sm30-line)!important;box-shadow:none!important;padding:5px!important;gap:4px!important}
+#app #weekly .v27-work-nav .v12-task-tabs button,#app #tbm .v12-sub-tabs button,#app #action .v12-sub-tabs button,#app #companies .v21-tabs button,#app #board .v21-tabs button,#app #admin .tabs button{background:#fff!important;color:#5A5A5A!important;border:0!important;border-radius:6px!important;box-shadow:none!important;min-height:46px!important;font-weight:700!important}
+#app #weekly .v27-work-nav .v12-task-tabs button.active,#app #tbm .v12-sub-tabs button.active,#app #action .v12-sub-tabs button.active,#app #companies .v21-tabs button.on,#app #board .v21-tabs button.on,#app #admin .tabs button.on{background:var(--sm30-selected)!important;color:#2a260f!important;box-shadow:inset 0 -3px #F4C81D!important}
+#app #weekly .v27-work-nav .v12-task-tabs button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px!important;min-height:65px!important}
+#app #weekly .v27-work-nav .v12-task-tabs .sm30-tab-note{font-size:11px;font-weight:500;color:#686868;line-height:1.35}
+#app #weekly .v12-week-toolbar{background:white!important;box-shadow:none!important;border:1px solid var(--sm30-line)!important}
+#app #weekly .v27-week-display{font-size:17px;color:#262626!important}
+#app #weekly .v27-week-tools button{background:#f3f3f1!important;border:1px solid var(--sm30-line)!important;color:#4b4b4b!important}
+#app #weekly .v12-panel-heading{border-bottom:1px solid var(--sm30-line);padding:2px 0 17px;margin:0 0 20px!important}
+#app #weekly .v12-panel-heading h3{font-size:23px!important;font-weight:850;color:#262626!important}
+#app #weekly .v12-panel-heading p{color:#626262;font-size:13px;line-height:1.6}
+#app #weekly .v12-work-area{padding:25px!important}
+#app #weekly[data-v27-mode=document] .v12-main-layout{grid-template-columns:minmax(230px, .8fr) minmax(0, 2.2fr);gap:16px}
+#app #weekly .v12-document-sidebar{padding:15px!important}
+#app #weekly .v12-current-week{background:#f5f5f2!important;color:#333!important;border:1px solid var(--sm30-line)!important}
+#app #weekly .review-document.is-selected,#app #tbmApprovals .review-document.is-selected,#app .v8-record-choice.is-selected{background:#fff6cf!important;border-color:#e5cc65!important;box-shadow:inset 3px 0 #F4C81D!important}
+#app .review-document,#app .v8-record-choice{background:#fff!important;border-color:var(--sm30-line)!important;color:#303030!important}
+#app .v8-record-browser{border-color:var(--sm30-line)!important;background:white}
+#app .v8-record-list{background:#f7f7f5!important;border-color:var(--sm30-line)!important}
+#app .v8-record-detail{padding:23px!important}
+#app .v8-detail-section{border-color:var(--sm30-line)!important}
+#app :is(.v10-risk-card,.v14-action-card,.v15-photo-row,.v15-user-row,.v22-card){border-color:var(--sm30-line);box-shadow:0 1px 3px #00000008;border-radius:9px;background:white}
+#app :is(.v10-risk-card,.v14-action-card,.v22-card) h4{color:#282828!important;font-size:16px;line-height:1.45}
+#app .v10-risk-hazard,#app .v10-risk-measure{padding:11px 13px;border-radius:7px}
+#app .v10-risk-hazard{background:#f6f6f4!important;color:#343434!important}
+#app .v10-risk-measure{background:#f3f7f2!important;color:#344838!important}
+#app .v10-risk-number,#app .v15-section-number,#app .v9-number{background:#fff3ba;color:#5d4c06;border-radius:6px}
+/* Entry forms: actual groups, 6-column grid on desktop; no field cloning. */
+#app .sm30-entry .sm30-entry-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:13px 15px!important;max-width:100%;align-items:start}
+#app .sm30-entry-grid>.sm30-field{min-width:0;grid-column:span 3}
+#app .sm30-entry-grid>.sm30-span-2{grid-column:span 2}
+#app .sm30-entry-grid>.sm30-span-3{grid-column:span 3}
+#app .sm30-entry-grid>.sm30-span-4{grid-column:span 4}
+#app .sm30-entry-grid>.sm30-span-6,#app .sm30-entry-grid>.full,#app .sm30-entry-grid>.v20-risk-pair,#app .sm30-entry-grid>.sm30-section{grid-column:1/-1}
+#app .sm30-section{display:flex;align-items:center;gap:11px;border-bottom:1px solid #e4e4df;padding:13px 0 9px;margin-top:8px;min-width:0}
+#app .sm30-section-number{height:31px;width:31px;display:grid;place-items:center;border-radius:7px;background:#f4c81d;color:#282411;font-size:12px;font-weight:850;flex:none}
+#app .sm30-section>div{min-width:0;display:grid;gap:2px}
+#app .sm30-section strong{color:#292929;font-size:15px;font-weight:800}
+#app .sm30-section small{color:#666;font-size:12px;line-height:1.5}
+#app .sm30-entry .sm30-attachments,#app .sm30-entry .v13-action-photo-field{background:#f7f7f4;border:1px dashed #cccac0;border-radius:9px;padding:15px;margin:16px 0}
+#app .sm30-entry input[type=file]{width:100%;min-height:45px}
+#app .sm30-entry .v19-photo-tools button,#app .sm30-entry .v20-photo-tools button{background:#fff!important;border:1px solid #d9d9d4!important;color:#484848!important}
+#app .sm30-entry .v8-manager{background:#f3f3f1!important;border:1px solid #deded8!important;color:#454545!important}
+#app .sm30-entry button[onclick="saveRisk()"],#app .sm30-entry button[onclick="saveTbm()"],#app .sm30-entry button[onclick="saveAction()"]{background:#F4C81D!important;color:#222!important;font-weight:850!important;box-shadow:none!important;min-height:49px;min-width:185px;border-radius:8px!important}
+#app .sm30-entry .v20-date-box{background:#f7f7f4!important;border-color:#deded8!important}
+#app .sm30-entry .v20-date-edit{color:#5A5A5A!important}
+#app #weekly .v15-template-launch{background:#fff!important;border:1px solid #d6d6d0!important;color:#3d3d3d!important;font-weight:750}
+#app .sm30-filter-card{padding:19px!important;background:#fff!important}
+#app .sm30-filter-card .form{gap:12px!important}
+#app .sm30-filter-card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#app .sm30-filter-card button:is([onclick^="renderRecordList"],[onclick="loadHistory()"],[onclick="loadLibrary()"]){background:#F4C81D!important;color:#282828!important;font-weight:800}
+#app .sm30-filter-card button:is([onclick^="resetRecordFilters"],[onclick^="exportRecordCsv"],[onclick="downloadLibraryZip()"]){background:#f2f2ef!important;color:#444!important;border:1px solid #deded8!important}
+#app .sm30-results-title{font-size:16px;font-weight:800;margin:20px 0 8px;color:#2d2d2d}
+#app #v7_risk_lookup>.card>.v8-toolbar,#app #companies .v8-toolbar,#app .v21-filter{background:#f6f6f4!important;padding:13px!important;border:1px solid var(--sm30-line)!important;border-radius:8px}
+#app #v7_risk_lookup>details{border:1px solid var(--sm30-line);border-radius:10px;background:white;margin-top:15px;padding:5px}
+#app #v7_risk_lookup>details>summary{color:#444}
+/* Approval views: neutral document frame, amber waiting, green approved, red rejected. */
+#app #weekly .v25-inbox,#app #weekly .v16-company-card,#app #weekly .v16-document-trail{border:1px solid var(--sm30-line)!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+#app #weekly .v25-inbox-head button,#app #weekly .v20-settings-link:not(.hidden),#app #weekly .v9-btn-muted,#app #weekly .v16-refresh{background:#f3f3f1!important;color:#4b4b4b!important;border:1px solid var(--sm30-line)!important}
+#app #weekly #v25InboxRows .v25-inbox-row,#app #weekly .v16-company-row{background:#fff!important;border:1px solid var(--sm30-line)!important;color:#333!important}
+#app #weekly .v25-next{background:#fff6cf!important;border-left:4px solid #F4C81D!important;color:#544711!important}
+#app #weekly .v9-compose-form-pane,#app #weekly .v9-compose-preview-pane{background:#fff!important;border:1px solid var(--sm30-line)!important;border-radius:10px!important;padding:18px!important}
+#app #weekly .v9-pane-title{padding-bottom:11px;border-bottom:1px solid var(--sm30-line)}
+#app #weekly .v9-pane-title h4{font-size:16px;color:#333}
+#app #weekly .v9-pane-title p,#app #weekly .v9-small-note,#app #weekly .v16-trail-head p,#app #weekly .v16-card-heading p{color:#666;line-height:1.6}
+#app #weekly .v9-submit-group{background:#fff9de!important;border:1px solid #ead993!important;border-radius:9px;padding:12px!important}
+#app #weekly .v9-btn-primary,#app #weekly .v12-main-button:not(.success):not(.danger){background:#F4C81D!important;color:#262626!important;font-weight:850}
+#app #weekly .v16-decision-actions .v16-action-approve{background:#18754c!important;color:#fff!important}
+#app #weekly .v16-decision-actions .v16-action-reject{background:#fff0ef!important;color:#a2353c!important;border:1px solid #e9babc!important}
+#app #weekly .v23-current-approval.current,#app #weekly .v16-document-trail .v16-step.current{background:#fff6cf!important;border-color:#F4C81D!important}
+#app #weekly .v16-step.current .v16-step-status,#app #weekly .v16-step.current .v16-step-number,#app #weekly .v16-doc-chip.current{background:#fce9a0!important;color:#5e4800!important}
+#app #weekly .v23-current-approval.done{background:#edf8f2!important;border-left-color:#18754c!important}
+#app #weekly .v23-current-approval.reject{background:#fff2f1!important;border-left-color:#b13f47!important}
+#app #weekly .v23-current-approval strong,#app #weekly .v23-step-person,#app #weekly .v23-step-role strong{color:#303030!important}
+#app #weekly .v16-step-status{font-weight:750}
+#app #weekly .v12-accountability{background:#f5f5f3!important;border-color:var(--sm30-line)!important}
+#app #weekly .v12-accountability>div+div{border-color:var(--sm30-line)!important}
+#app #weekly .v12-accountability strong,#app #weekly .v12-focus-title h3{color:#292929!important}
+#app #weekly .v12-accountability span,#app #weekly .v12-accountability small,#app #weekly .v12-focus-title p{color:#666!important}
+/* Reference, action and administrator screens. Keep status badges meaningful. */
+#app #action .v14-action-metric{background:white!important;border-color:var(--sm30-line)!important}
+#app #action .v14-action-metric strong{color:#303030}
+#app #action .v14-action-meta{background:#f6f6f4;border-color:var(--sm30-line)}
+#app #action .v14-action-primary:not(.verified){background:#F4C81D!important;color:#30260b!important}
+#app #library .v15-photo-controls button.active,#app #library .v15-photo-controls button.on,#app #weekly .v22-categories button.active,#app #weekly .v22-sources button.active{background:#fff3ba!important;border-color:#ebcf6b!important;color:#4b3b00!important}
+#app #weekly .v22-toolbar,#app #weekly .v22-filters{background:#f6f6f4!important;border-color:var(--sm30-line)!important}
+#app .v15-admin-tools{background:#5A5A5A!important;color:white!important;border-left:5px solid #F4C81D}
+#app .v15-admin-tools a{background:#F4C81D!important;color:#282828!important}
+#app #companies .v20-route-settings>summary{color:#444!important}
+#app .v15-user-avatar{background:#fff3ba!important;color:#5d4c06!important}
+#app .v15-modal-head,#app .v8-dialog-head{border-bottom-color:var(--sm30-line)!important}
+.v19-admin main .card{border-color:#e2e2e0!important;box-shadow:0 1px 3px #00000008!important}
+.v19-admin main :is(h2,h3,h4){color:#262626!important}
+.v19-admin main :is(input,select,textarea){border-color:#d6d6d2!important}
+.v19-admin main table th{background:#f2f2f0!important;color:#414141!important}
+.v19-admin main table td{border-color:#e2e2e0!important}
+@media(max-width:900px){
+ #app #weekly .v27-work-nav .v12-task-tabs button{min-height:46px!important;padding:6px 3px!important}
+ #app #weekly .v27-work-nav .v12-task-tabs .sm30-tab-note{display:none}
+ #app #weekly .v12-work-area{padding:0!important}
+ #app #weekly .v12-task-panel:not(.hidden){padding:14px!important}
+ #app #weekly .v12-panel-heading{padding-bottom:12px;margin-bottom:13px!important}
+ #app #weekly .v12-panel-heading h3{font-size:19px!important}
+ #app .sm30-entry .sm30-entry-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ #app .sm30-entry-grid>.sm30-field{grid-column:1/-1!important}
+ #app .sm30-entry .sm30-section{margin-top:4px;padding:10px 0 8px}
+ #app .sm30-section strong{font-size:14px}
+ #app .sm30-section small{font-size:11px}
+ #app .sm30-entry button[onclick="saveRisk()"],#app .sm30-entry button[onclick="saveTbm()"],#app .sm30-entry button[onclick="saveAction()"]{width:100%;min-width:0}
+ #app .sm30-entry .sm30-attachments,#app .sm30-entry .v13-action-photo-field{padding:12px}
+ #app .sm30-filter-card{padding:13px!important}
+ #app .sm30-filter-card .actions button{flex:1 1 auto;min-height:44px}
+ #app #weekly .v9-compose-form-pane,#app #weekly .v9-compose-preview-pane{padding:12px!important}
+ #app .v8-record-detail{padding:13px!important}
+ #app main .page .card>h3{font-size:17px}
+ #app main .page .form input,#app main .page .form select,#app main .page .form textarea{font-size:16px!important}
+}
+#app .page button.hidden,#app .page [hidden],#app .page .sm30-entry-grid>.hidden{display:none!important}
+/* Preserve severity accents on assessment cards independently of corporate yellow. */
+#app .v10-risk-card.high{border-left:4px solid #d95a64}
+#app .v10-risk-card.mid{border-left:4px solid #dfa64a}
+#app .v10-risk-card.low{border-left:4px solid #58ae90}
+#app #weekly .v22-actions button:not(.v22-manage){background:#F4C81D!important;color:#292929!important}
+#app #weekly .v22-actions .v22-manage,#app #weekly .v22-sources button:not(.active),#app #weekly .v22-categories button:not(.active){background:#f6f6f4!important;color:#454545!important;border-color:#deded9!important}
+#app .v8-overview-item{border-color:#e3e3df!important;background:#fff!important}
+#app .v8-overview-item strong{color:#393939}
+#app .v15-photo-links button,#app .v14-photo-action{background:#f2f2ef!important;color:#444!important;border:1px solid #deded8!important}

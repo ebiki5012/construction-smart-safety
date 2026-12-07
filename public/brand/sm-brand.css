@@ -1,0 +1,48 @@
+/* SM identity manual, 2025, pp. 4–8. Brand colours are distinct from safety status colours. */
+:root{--sm-yellow:#F4C81D;--sm-gray:#A0A0A0;--sm-dark:#5A5A5A;--sm-white:#FFFFFF;--sm-ink:#242424;--sm-bg:#F5F5F3;--sm-soft:#FFF5C9;--v28-bg:var(--sm-bg);--v28-ink:var(--sm-ink);--v28-accent:var(--sm-dark);--v28-accent-dark:#333;--v28-soft:var(--sm-soft)}
+body{font-family:"KoPubWorldDotum","KoPubWorld 돋움체","KoPubWorld Dotum","Noto Sans KR","Malgun Gothic",system-ui,sans-serif!important}
+.app>.side .v28-brand-wrap{display:flex!important;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 13px 22px!important}
+.app>.side .v28-brand-wrap .brand{display:block;max-width:none!important;width:100%;padding:0!important;margin:0!important}
+.app>.side .v28-brand-wrap .brand img{display:block;width:174px;height:auto;max-width:100%!important;max-height:none!important;object-fit:contain;margin:0!important}
+.v28-brand-caption{font-size:10px;color:var(--sm-dark);font-weight:700;letter-spacing:.025em;line-height:1.5}
+.app>.side .nav button[data-p].on{background:var(--sm-soft)!important;box-shadow:inset 4px 0 var(--sm-yellow)!important;color:var(--sm-ink)!important}
+.app>.side .nav button.on svg{color:#665300}
+.side .v27-create:not([hidden]),#weekly #v7_risk_write button[onclick="saveRisk()"],#tbm button[onclick="saveTbm()"],#weekly .v9-btn-primary,#login .loginbox button{background:var(--sm-yellow)!important;color:var(--sm-ink)!important;box-shadow:none!important;font-weight:800!important}
+.side .v27-create svg{color:var(--sm-ink)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline-color:#B99706!important}
+#v24Dashboard .v24-welcome{background:var(--sm-dark)!important;border:0;border-left:7px solid var(--sm-yellow);border-radius:15px;}
+#v24Dashboard .v24-welcome:after{border-color:#ffffff20;box-shadow:0 0 0 34px #ffffff0c,0 0 0 68px #ffffff09,0 0 0 102px #ffffff05}
+.v28-eyebrow{color:var(--sm-yellow)!important}.v28-eyebrow i{background:var(--sm-yellow)}
+#v24Dashboard .v24-welcome small,#v24Dashboard .v24-welcome p{color:#f0f0f0!important}
+#v24Dashboard .v28-metric-icon{background:var(--sm-soft);color:#725b00}
+#v24Dashboard .v28-metric-action .v28-metric-icon{background:#fcf0e1;color:#ae6327}
+#v24Dashboard .v28-metric-approval .v28-metric-icon{background:#e9edfb;color:#5267af}
+#v24Dashboard .v24-quick[data-v24-go=risk-write] .v24-quick-icon{background:var(--sm-soft);color:#725b00}
+#weekly .v27-work-nav .v12-task-tabs button.active,#tbm .v12-sub-tabs button.active,#action .v12-sub-tabs button.active,.app .v21-tabs button.on,.app .tabs button.on{background:var(--sm-soft)!important;color:#342c07!important}
+.v28-form-section>span{background:var(--sm-soft);color:#624f00}
+#login{background:radial-gradient(ellipse at 95% 0%,#fff4c3 0%,transparent 55%),linear-gradient(145deg,#f0f0ee,#fff)!important}
+#login .loginbox{border-top:5px solid var(--sm-yellow)}
+#login .loginbox .sm-login-logo{display:block;width:224px;max-width:100%;height:auto;margin:0 auto 26px}
+#login .loginbox h2{color:var(--sm-ink)!important;font-size:26px}
+.v19-admin header{background:#fff!important;color:var(--sm-ink)!important;border-bottom:4px solid var(--sm-yellow);box-shadow:0 1px 4px #0000000c}
+.v19-admin header a{color:var(--sm-dark)!important}
+.sm-admin-head{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+.sm-admin-head img{width:165px;height:auto;max-width:100%;object-fit:contain}
+.v19-admin nav button.active{background:var(--sm-yellow)!important;color:var(--sm-ink)!important}
+.v19-admin nav button:not(.active){background:#eee;color:#444}
+.v19-admin .btn{background:var(--sm-dark);color:white}
+@media(max-width:900px){
+ .app>.side .v28-brand-wrap{flex-direction:row;align-items:center;gap:6px;padding:5px 0!important;max-width:calc(100% - 68px)}
+ .app>.side .v28-brand-wrap .brand{width:auto;flex:0 1 145px;min-width:0}
+ .app>.side .v28-brand-wrap .brand img{width:145px;height:auto}
+ .v28-brand-caption{display:none}
+ .app .v19-bottom button[aria-current=page]{background:var(--sm-soft)!important;color:#574700!important}
+ .app .v19-bottom .v27-bottom-create svg{background:var(--sm-yellow)!important;color:var(--sm-ink)!important}
+ #v24Dashboard .v24-welcome{border-left-width:5px}
+ .sm-admin-head{gap:12px}.sm-admin-head img{width:143px}
+}
+.sm-custom-name{display:block;font-size:12px;margin-top:4px;color:#5a5a5a;overflow-wrap:anywhere}
+.v19-admin{background:#f5f5f3;color:#242424}
+.v19-admin button:not(.danger):not(.secondary):not(.active):not([class*="reject"]):not([class*="approve"]){background:#5a5a5a;color:#fff}
+.v19-admin nav button:not(.active){background:#eee!important;color:#444!important}
+@media(max-width:900px){.sm-custom-name{font-size:11px;line-height:1.3}}

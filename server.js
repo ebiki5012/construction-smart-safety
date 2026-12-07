@@ -14,6 +14,9 @@ const r2=()=>new S3Client({region:"auto",endpoint:`https://${process.env.R2_ACCO
 const bucket=()=>process.env.R2_BUCKET;
 
 
+const v32Flow=require("./v32-flow");
+const v33Ops=require("./v33-operations");
+const v34System=require("./v34-system");
 const v24=require("./v24-workflow");
 const v21Board=require("./v21-board");
 const v22Catalog=require("./public/template-catalog-v22.js");
@@ -25,8 +28,12 @@ if(!DATABASE_URL){
   console.error("DATABASE_URL is required. For local testing, set DATABASE_URL to a PostgreSQL connection string.");
   process.exit(1);
 }
-const pool=new Pool({connectionString:DATABASE_URL,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:false}:false});
+const pool=new Pool({connectionString:DATABASE_URL,connectionTimeoutMillis:5000,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:false}:false});
 
+const system=v34System.create({pool,r2Ready,r2,bucket});
+pool.on("error",system.onPoolError);
+app.get("/healthz",(req,res)=>res.set("Cache-Control","no-store").json({status:"alive",version:v34System.VERSION}));
+app.use(system.middleware);
 app.use(express.json({limit:"10mb"}));
 app.use(express.urlencoded({extended:true}));
 app.use(session({
@@ -314,6 +321,9 @@ async function init(){
    await pool.query("INSERT INTO settings(site_id) VALUES($1)",[s.id]);
  }
  await pool.query(v21Board.schema);
+ await pool.query(v32Flow.schema);
+ await pool.query(v33Ops.schema);
+ await pool.query(v34System.schema);
 }
 async function auth(req,res,next){
  try {
@@ -918,7 +928,7 @@ app.get('/api/v8/weekly/:id/report',auth,async(req,res,next)=>{try{
  ${rev.review_role==='NONE'?'':`<tr><td>2차 · ${rev.review_role==='MANAGER'?'원청 현장관리자':'원청 안전관리자'}</td><td>${h(safetyEvent?.actor_name||'-')}</td><td>${stageDecisionText(safetyEvent)}</td><td>${reportTime(safetyEvent?.created_at)}</td><td>${h(safetyEvent?.comment||'-')}</td></tr>`}
  <tr><td>${rev.review_role==='NONE'?'2':'3'}차 · 원청 현장소장</td><td>${h(directorEvent?.actor_name||'-')}</td><td>${directorEvent?.action==='APPROVE'?'최종 승인':stageDecisionText(directorEvent)}</td><td>${reportTime(directorEvent?.created_at)}</td><td>${h(directorEvent?.comment||'-')}</td></tr></tbody></table>`:'<p>V16 이전 문서: 3단계 결재 기록이 존재하지 않습니다. 이전 승인 기록을 그대로 표시합니다.</p>';
  const body=items.map((r,i)=>`<tr><td>${i+1}</td><td>${h(r.contractor_name||(r.entry_mode==='PRIME'?'원청 자체 작성':'업체 정보 확인 필요'))}</td><td>${h(r.author_name||'-')}</td><td>${h(v22Catalog.areaLabel(r))}</td><td>${h(r.work)}</td><td>${h(r.hazard)}</td><td>${h(r.frequency)}×${h(r.severity)}=${h(r.score)}</td><td>${h(r.measure)}</td></tr>`).join('');
- res.set({'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}).send(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${h(w.site_name)} 주간 위험성평가 ${datestr(w.week_start)}</title><style>body{font-family:'Malgun Gothic',Arial,sans-serif;color:#1e293b;padding:24px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #94a3b8;padding:6px;vertical-align:top;word-break:break-all}th{background:#e2e8f0}h1{font-size:22px}.report-heading{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:15px}.approval-seal{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:146px;min-height:102px;border:3px double currentColor;border-radius:10px;color:#a87829;text-align:center;transform:rotate(-2deg);padding:7px}.approval-seal span{font-size:10px;font-weight:bold}.approval-seal strong{font-size:21px}.approval-seal small{font-size:10px}.approval-seal.approved{color:#0f7752}.approval-seal.rejected{color:#b43c4b}.approval-seal.cancelled{color:#617185}.meta{line-height:1.9}.note{white-space:pre-wrap;border:1px solid #cbd5e1;padding:10px}@media print{button{display:none}@page{size:A4 landscape;margin:12mm}body{padding:0}}</style></head><body><div class="report-heading"><h1>주간 통합 위험성평가서</h1>${printSeal}</div><div class="meta">현장: ${h(w.site_name)}<br>평가 주차: ${datestr(w.week_start)} ~ ${datestr(new Date(new Date(w.week_start).getTime()+6*86400000))}<br>회의일: ${datestr(rev.meeting_date)||'-'} · 참석자: ${h(rev.attendees)||'-'}<br>상신자: ${h(w.submitted_by_name)||'-'} · 최종 승인자: ${h(printedApproval||'-')} · 승인일: ${datestr(printedApprovedAt)}<br>상태: ${h(printLabel)} · 차수: ${h(rev.revision)} · 평가 항목: ${items.length}건${printedCancellation}</div>${approvalTrail}<h3>회의 및 검토 내용</h3><div class="note">${h(rev.meeting_notes)}</div><h3>주간 위험요인 통합 목록</h3><table><thead><tr><th>No.</th><th>협력업체</th><th>작성자</th><th>구역</th><th>작업</th><th>위험요인</th><th>빈도×강도</th><th>감소대책</th></tr></thead><tbody>${body}</tbody></table><p>승인 당시 평가 항목 스냅샷을 출력한 조회용 보고서입니다. 인쇄 대화상자에서 PDF로 저장할 수 있습니다. 화면의 결재 표시는 서버 기록을 시각화한 것이며 법정 전자서명이나 별도 법정 서식을 대체하지 않습니다. 기존 V7 이전 평가서의 최초 스냅샷은 업그레이드 당시 보존된 내용일 수 있습니다.</p><button onclick="window.print()">인쇄 / PDF 저장</button></body></html>`);
+ res.set({'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}).send(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${h(w.site_name)} 주간 위험성평가 ${datestr(w.week_start)}</title><style>body{font-family:'Malgun Gothic',Arial,sans-serif;color:#1e293b;padding:24px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #94a3b8;padding:6px;vertical-align:top;word-break:break-all}th{background:#e2e8f0}h1{font-size:22px}.report-heading{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:15px}.approval-seal{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:146px;min-height:102px;border:3px double currentColor;border-radius:10px;color:#a87829;text-align:center;transform:rotate(-2deg);padding:7px}.approval-seal span{font-size:10px;font-weight:bold}.approval-seal strong{font-size:21px}.approval-seal small{font-size:10px}.approval-seal.approved{color:#0f7752}.approval-seal.rejected{color:#b43c4b}.approval-seal.cancelled{color:#617185}.meta{line-height:1.9}.note{white-space:pre-wrap;border:1px solid #cbd5e1;padding:10px}@media print{button{display:none}@page{size:A4 landscape;margin:12mm}body{padding:0}}</style></head><body><img src="/brand/sm-logo.png" alt="SM디자인건설" style="display:block;width:165px;height:auto;margin:0 0 20px"><div class="report-heading"><h1>주간 통합 위험성평가서</h1>${printSeal}</div><div class="meta">현장: ${h(w.site_name)}<br>평가 주차: ${datestr(w.week_start)} ~ ${datestr(new Date(new Date(w.week_start).getTime()+6*86400000))}<br>회의일: ${datestr(rev.meeting_date)||'-'} · 참석자: ${h(rev.attendees)||'-'}<br>상신자: ${h(w.submitted_by_name)||'-'} · 최종 승인자: ${h(printedApproval||'-')} · 승인일: ${datestr(printedApprovedAt)}<br>상태: ${h(printLabel)} · 차수: ${h(rev.revision)} · 평가 항목: ${items.length}건${printedCancellation}</div>${approvalTrail}<h3>회의 및 검토 내용</h3><div class="note">${h(rev.meeting_notes)}</div><h3>주간 위험요인 통합 목록</h3><table><thead><tr><th>No.</th><th>협력업체</th><th>작성자</th><th>구역</th><th>작업</th><th>위험요인</th><th>빈도×강도</th><th>감소대책</th></tr></thead><tbody>${body}</tbody></table><p>승인 당시 평가 항목 스냅샷을 출력한 조회용 보고서입니다. 인쇄 대화상자에서 PDF로 저장할 수 있습니다. 화면의 결재 표시는 서버 기록을 시각화한 것이며 법정 전자서명이나 별도 법정 서식을 대체하지 않습니다. 기존 V7 이전 평가서의 최초 스냅샷은 업그레이드 당시 보존된 내용일 수 있습니다.</p><button onclick="window.print()">인쇄 / PDF 저장</button></body></html>`);
 }catch(e){next(e)}});
 // TBM: separate site-manager approval queue, independent of weekly risk approval.
 app.post('/api/v8/tbm/:id/submit',auth,async(req,res,next)=>{try{
@@ -1145,8 +1155,10 @@ app.post("/api/actions",auth,async(req,res)=>{
  if(scope.restricted)return res.status(403).json({error:'지적사항 등록은 원청 현장관리자만 가능합니다.'});
  if(!String(req.body.issue_text||'').trim())return res.status(400).json({error:'지적사항 내용을 입력하세요.'});
  if(req.body.risk_id&&!await one('SELECT id FROM risks WHERE id=$1 AND site_id=$2 AND deleted_at IS NULL',[req.body.risk_id,sid]))return res.status(400).json({error:'다른 현장의 위험성평가를 연결할 수 없습니다.'});
- res.json(await one(`INSERT INTO actions(site_id,risk_id,item,manager,due_date,issue_text,contractor_id,created_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
- [sid,req.body.risk_id||null,req.body.item,req.body.manager,req.body.due_date||null,req.body.issue_text.trim(),req.body.contractor_id||null,req.session.userId]));
+ const linked=req.body.source_tbm_id||null;
+ if(linked&&!await one("SELECT id FROM tbms WHERE id=$1 AND site_id=$2 AND deleted_at IS NULL AND contractor_id IS NOT DISTINCT FROM $3::int AND ($3::int IS NOT NULL OR entry_mode='PRIME')",[linked,sid,req.body.contractor_id||null]))return res.status(400).json({error:'동일 현장·업체의 TBM만 연결 가능합니다.'});
+ res.json(await one(`INSERT INTO actions(site_id,risk_id,item,manager,due_date,issue_text,contractor_id,created_by,source_tbm_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+ [sid,req.body.risk_id||null,req.body.item,req.body.manager,req.body.due_date||null,req.body.issue_text.trim(),req.body.contractor_id||null,req.session.userId,linked]));
 });
 app.patch("/api/actions/:id",auth,async(req,res)=>{
  const a=await one("SELECT * FROM actions WHERE id=$1 AND deleted_at IS NULL",[req.params.id]);if(!a||!(await recordCompanyAllowed(req,'action',a.id,a.site_id)))return res.status(404).json({error:"조치사항을 찾을 수 없습니다."});
@@ -1180,9 +1192,14 @@ app.post("/api/tbms",auth,async(req,res)=>{
  const entryMode=scope.restricted?'DIRECT':contractorId?'PROXY':'PRIME';
  if(req.body.risk_id&&!await one("SELECT id FROM risks WHERE id=$1 AND site_id=$2 AND deleted_at IS NULL AND contractor_id IS NOT DISTINCT FROM $3::int AND ($4::bool IS FALSE OR entry_mode='PRIME')",[req.body.risk_id,sid,contractorId,entryMode==='PRIME']))return res.status(400).json({error:'TBM과 동일한 업체의 위험성평가만 연결할 수 있습니다.'});
  const u=await user(req);
- res.json(await one(`INSERT INTO tbms(site_id,tbm_date,team,work_name,people,hazard,measure,risk_id,created_by,contractor_id,entry_mode)
- VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
- [sid,req.body.tbm_date||null,req.body.team,req.body.work_name,Number(req.body.people||0),req.body.hazard,req.body.measure,req.body.risk_id||null,u.id,contractorId,entryMode]));
+ const client=await pool.connect();try{
+ await client.query('BEGIN');
+ const source=await v32Flow.resolve(client,sid,contractorId,req.body.tbm_date,req.body.approved_source);
+ const result=await client.query(`INSERT INTO tbms(site_id,tbm_date,team,work_name,people,hazard,measure,risk_id,created_by,contractor_id,entry_mode,approved_source)
+ VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
+ [sid,req.body.tbm_date||null,req.body.team,req.body.work_name,Number(req.body.people||0),req.body.hazard,req.body.measure,source?null:req.body.risk_id||null,u.id,contractorId,entryMode,source?JSON.stringify(source):null]);
+ await client.query('COMMIT');res.json(result.rows[0]);
+ }catch(e){await client.query('ROLLBACK');if(e.status)return res.status(e.status).json({error:e.message});throw e;}finally{client.release();}
 });
 
 app.post("/api/sites",auth,async(req,res)=>{
@@ -1928,6 +1945,11 @@ app.use("/api/v21",(req,res,next)=>{res.set("Cache-Control","private, no-store")
 v21Board.register({app,auth,q,one,pool,user,siteRole,companyScope});
 
 // 배포 파일 확인용 읽기 전용 엔드포인트. 로그인·DB·R2 설정을 공개하지 않는다.
-app.get('/api/version',(req,res)=>res.set('Cache-Control','no-store').json({version:'27.0.0',release:'2026-12-03',ui:'task-workspace-v27'}));
+v32Flow.register({app,auth,q,one,pool,user,companyScope});
+v33Ops.register({app,auth,q,one,pool,user,companyScope,siteRole});
+system.register({app,auth,user});
+app.get('/api/version',(req,res)=>res.set('Cache-Control','no-store').json({version:v34System.VERSION,release:'2026-12-07',ui:'sm-system-v34'}));
+app.use('/api',(req,res)=>res.status(404).json({error:'요청을 찾을 수 없습니다.'}));
 app.use((req,res)=>{if(req.method==="GET")res.sendFile(path.join(__dirname,"public","index.html"));else res.status(404).json({error:"요청을 찾을 수 없습니다."})});
-init().then(()=>app.listen(PORT,"0.0.0.0",()=>console.log(`Safety app running on ${PORT}`))).catch(e=>{console.error(e);process.exit(1)});
+app.use(system.errorHandler);
+init().then(()=>app.listen(PORT,"0.0.0.0",()=>console.log(`Safety app running on ${PORT}`))).catch(e=>{console.error("[startup] 초기화 실패:",v34System.errorCode(e));process.exit(1)});

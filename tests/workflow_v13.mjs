@@ -11,7 +11,7 @@ assert.match(html,/id="photoStage"[^>]*>[\s\S]*?value="before"[\s\S]*?value="aft
 assert.match(html,/id="actionUploadResult"/,'upload success/failure must be visible');
 assert(workspace.includes("state.autoMode?'write':state.mode")&&workspace.includes("matching?'document':'write'"),'new week starts with writing, submitted week with document review');
 assert(css.includes('v13-workflow')&&css.includes('v13-action-photo-field'),'V13 styles missing');
-assert(server.includes("version:'27.0.0'")&&server.includes("ui:'task-workspace-v27'"),'server must identify new deployment');
+assert(server.includes("version:v34System.VERSION")&&server.includes("ui:'sm-system-v34'"),'server must identify new deployment');
 assert(html.includes('/workflow-v13.css?v='),'browser must load versioned CSS');
 const source=html.slice(html.indexOf('async function saveAction(){'),html.indexOf('async function loadActions(){'));
 const doneSource=html.slice(html.indexOf('async function done(id){'),html.indexOf('async function loadAdmin(){'));
@@ -19,7 +19,7 @@ new vm.Script('('+source.trim()+')');
 new vm.Script('('+doneSource.trim()+')');
 const inputs={issueText:{value:'추락 위험 구간'},ai:{value:'난간 설치'},am:{value:'협력업체 담당자'},ad:{value:'2026-11-20'},ar:{value:''},actionContractor:{value:'7'},actionBeforePhotos:{files:[{type:'image/png',size:4096}],value:'before.png'},actionUploadResult:{textContent:'',classList:{toggle(){}},appendChild(x){this.retry=x}},photoStage:{value:'before'},photoTitle:{textContent:''}};
 const calls=[];let photoResult='사진 1장 첨부 완료';
-const sandbox={sid:12,document:{createElement(){return {}}},$:(id)=>{assert(inputs[id],`missing mock ${id}`);return inputs[id]},api:async(path,opts)=>{calls.push({path,opts});return path==='/api/actions'?{id:321}:{}},uploadPhotos:async(...args)=>{calls.push({upload:args});return photoResult},loadActions:async()=>{},loadDash:()=>{},toast:()=>{},openPhotos:async(...args)=>{calls.push({openPhotos:args})}};
+const sandbox={sid:12,me:{id:7},window:{},document:{createElement(){return {}}},$:(id)=>{assert(inputs[id],`missing mock ${id}`);return inputs[id]},api:async(path,opts)=>{calls.push({path,opts});return path==='/api/actions'?{id:321}:{}},uploadPhotos:async(...args)=>{calls.push({upload:args});return photoResult},loadActions:async()=>{},loadDash:()=>{},toast:()=>{},openPhotos:async(...args)=>{calls.push({openPhotos:args})}};
 const save=vm.runInNewContext('('+source.trim()+')',sandbox);
 await save();
 assert.equal(calls.filter(x=>x.path==='/api/actions').length,1,'one finding must be created');
