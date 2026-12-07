@@ -1,7 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
 const {HeadBucketCommand}=require('@aws-sdk/client-s3');
-const VERSION='34.0.0';
+const VERSION='35.0.0';
 const schema=`
 CREATE TABLE IF NOT EXISTS v34_system_errors(
  id BIGSERIAL PRIMARY KEY, request_id UUID NOT NULL UNIQUE, occurred_at TIMESTAMPTZ NOT NULL,

@@ -1948,7 +1948,7 @@ v21Board.register({app,auth,q,one,pool,user,siteRole,companyScope});
 v32Flow.register({app,auth,q,one,pool,user,companyScope});
 v33Ops.register({app,auth,q,one,pool,user,companyScope,siteRole});
 system.register({app,auth,user});
-app.get('/api/version',(req,res)=>res.set('Cache-Control','no-store').json({version:v34System.VERSION,release:'2026-12-07',ui:'sm-system-v34'}));
+app.get('/api/version',(req,res)=>res.set('Cache-Control','no-store').json({version:v34System.VERSION,release:'2026-12-07',ui:'sm-overview-v35'}));
 app.use('/api',(req,res)=>res.status(404).json({error:'요청을 찾을 수 없습니다.'}));
 app.use((req,res)=>{if(req.method==="GET")res.sendFile(path.join(__dirname,"public","index.html"));else res.status(404).json({error:"요청을 찾을 수 없습니다."})});
 app.use(system.errorHandler);
